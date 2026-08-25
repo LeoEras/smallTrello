@@ -11,6 +11,8 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    secrets:
+      - db_secrets
     ports:
       - "5432:5432"
     volumes:
@@ -32,6 +34,8 @@ services:
           path: requirements.txt
     env_file:
       - .env
+    secrets:
+      - db_secrets
     ports:
       - "${DJANGO_PORT}:8000"
     volumes:
@@ -40,3 +44,7 @@ services:
 
 volumes:  
     postgres_data:
+
+secrets:
+  db_secrets:
+     file: .env.db
